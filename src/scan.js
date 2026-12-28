@@ -1,5 +1,5 @@
 import { createReadStream } from 'node:fs';
-import { opendir, stat } from 'node:fs/promises';
+import { lstat, opendir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream';
 import { createBrotliDecompress, createGunzip } from 'node:zlib';
@@ -24,7 +24,10 @@ export async function* walk(dir, onLink = () => {}) {
 
   for (const entry of entries) {
     const path = join(dir, entry.name);
-    if (entry.isSymbolicLink()) {
+    // Node.js 20 on Windows lists a junction as a plain directory, so a
+    // directory is looked at once more before it is entered.
+    const linked = entry.isSymbolicLink() || (entry.isDirectory() && (await lstat(path)).isSymbolicLink());
+    if (linked) {
       const target = await stat(path).catch((error) => {
         if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR' || error?.code === 'ELOOP') return null;
         throw error;
