@@ -1,0 +1,37 @@
+{
+  "name": "env-in-bundle",
+  "version": "0.1.0",
+  "description": "Fails the build when a value from your env files is in the files you ship to the browser.",
+  "keywords": [
+    "env",
+    "dotenv",
+    "secrets",
+    "bundle",
+    "leak",
+    "ci",
+    "nextjs",
+    "vite"
+  ],
+  "homepage": "https://github.com/lucianbudeanu/env-in-bundle#readme",
+  "bugs": "https://github.com/lucianbudeanu/env-in-bundle/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucianbudeanu/env-in-bundle.git"
+  },
+  "license": "MIT",
+  "author": "Lucian Budeanu",
+  "type": "module",
+  "bin": {
+    "env-in-bundle": "bin/env-in-bundle.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
