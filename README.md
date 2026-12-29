@@ -31,11 +31,9 @@ Use it next to a pattern scanner such as gitleaks or secretlint. Those look for 
 Requires Node.js 20 or later.
 
 ```sh
-npm install --save-dev github:lucianbudeanu/env-in-bundle
+npm install --save-dev env-in-bundle
 npx env-in-bundle [options] [dir...]
 ```
-
-The package is not on npm yet; the line above installs it from this repository.
 
 Without `--env` it reads every `.env` and `.env.*` file in the current directory, except `.example`, `.sample`, `.template`, `.dist` and `.d.ts` files.
 
